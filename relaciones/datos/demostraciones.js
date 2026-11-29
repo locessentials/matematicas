@@ -258,8 +258,7 @@ ESTUDIO.actividad({
         { f: '[2] = {…, −6, −2, 2, 6, 10, …} = {4k + 2 : k ∈ ℤ}', j: 'residuo 2' },
         { f: '[3] = {…, −5, −1, 3, 7, 11, …} = {4k + 3 : k ∈ ℤ}', j: 'residuo 3' },
         { f: 'ℤ/R = {[0], [1], [2], [3]}', j: 'cualquier otra clase repite una de estas: [4] = [0], [5] = [1], …' },
-      ], cierre: 'Hay exactamente n = 4 clases.',
-      nota: 'Corregido del libro: en [1] aparece −4 (debe ser −3), y la fórmula "[n] = {4n + n}" debe ser [r] = {4k + r : k ∈ ℤ} para r = 0, 1, 2, 3.' },
+      ], cierre: 'Hay exactamente n = 4 clases.', },
     },
 
     // ===================== Teoremas sobre R y S cualesquiera =====================
