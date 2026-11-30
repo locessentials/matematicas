@@ -14,7 +14,6 @@ ESTUDIO.actividad({
     'Con expresiones anidadas, calcula de adentro hacia afuera.',
     'Para "cuántos bloques hacen falta" se usa techo; para "cuántos bloques completos caben", piso.',
   ],
-  instruccionCorta: 'Calcula con piso y techo.',
   problemas: [
     {
       id: 'c1', origen: 'Tarea #5 a–f', pedido: 'Calcula:', numerico: true,

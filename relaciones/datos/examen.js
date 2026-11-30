@@ -17,7 +17,6 @@ ESTUDIO.actividad({
     'Para descartar valores de k, basta probar con valores concretos de x (x = 0 y x = 1 suelen bastar). "Ningún k" también es una respuesta válida.',
     'Composición con fórmulas: (x, y) ∈ S ∘ R ⟺ existe z con (x, z) ∈ R y (z, y) ∈ S. Despeja z de R y sustitúyela en S.',
   ],
-  instruccionCorta: 'Resuelve como en el examen.',
   problemas: [
     {
       id: 'x1', origen: 'Preexamen #1', pedido: 'En ℝ se define la relación T. Determina los valores de k para los cuales:',

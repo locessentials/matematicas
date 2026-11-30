@@ -21,7 +21,6 @@ ESTUDIO.actividad({
     'Para decir que SÍ es inyectiva: supón f(x) = f(y) y llega a x = y.',
     'Para la inversa: despeja x en y = f(x).',
   ],
-  instruccionCorta: 'Contesta y justifica con un ejemplo o despejando.',
   problemas: [
     // ---------- ¿Es función? (Tarea #1, #2) ----------
     { id: 'p1', origen: 'Tarea #1 a', pedido: '¿Por qué no es una función de ℝ en ℝ?', enunciado: 'f(x) = 1/x',

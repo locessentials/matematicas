@@ -12,7 +12,6 @@ ESTUDIO.actividad({
     'Ojo: la demostración directa solo funciona con tautologías. Si no logras llegar a la conclusión, puede que la fórmula no sea tautología: en ese caso se refuta (en la tarea, con tabla de verdad; un contraejemplo basta).',
     'Las reglas de inferencia se aplican a líneas completas; las leyes de equivalencia se pueden aplicar a cualquier parte de una fórmula.',
   ],
-  instruccionCorta: 'Demuestra de forma directa (o refuta si no es tautología).',
   problemas: [
     {
       id: 't4-1', enunciado: 'p → (q → p)',

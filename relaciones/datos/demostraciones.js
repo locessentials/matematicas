@@ -30,7 +30,6 @@ ESTUDIO.actividad({
     'Con divisibilidad, traduce: a ∣ b ⟺ b = aq para algún q ∈ ℤ. Al final, revisa que lo que multiplica sea entero.',
     'Teoremas sobre R y S cualesquiera: igual que en conjuntos, pero el elemento es una pareja (x, y). (x, y) ∈ R⁻¹ ⟺ (y, x) ∈ R; (x, y) ∈ Rᶜ ⟺ (x, y) ∉ R.',
   ],
-  instruccionCorta: 'Demuestra o refuta.',
   problemas: [
     // ===================== Propiedades sobre conjuntos infinitos =====================
     {

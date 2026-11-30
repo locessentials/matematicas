@@ -13,7 +13,6 @@
       'Mesa redonda o círculo: fija a una persona y ordena a las demás: (n − 1)!.',
       'No hace falta llegar al número final: lo importante es plantear la cuenta.',
     ],
-    instruccionCorta: 'Divide entre lo que no se distingue.',
     problemas: [
       {
         id: 'p36c', origen: 'Problema 36c', valor: 120,

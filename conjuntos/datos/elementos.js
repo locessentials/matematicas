@@ -22,7 +22,6 @@ ESTUDIO.actividad({
     'En un producto el elemento es una pareja: (x, y) ∈ A × B ⟺ x ∈ A y y ∈ B.',
     'Por comprensión (Tarea 3): escribe el conjunto como {x : …} y simplifica la afirmación de adentro con una ley de lógica.',
   ],
-  instruccionCorta: 'Demuestra o refuta con elementos (⟺, ⇒, doble contención o contradicción).',
   problemas: [
     // ---------- Cadenas de ⟺ ----------
     {

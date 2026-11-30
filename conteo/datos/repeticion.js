@@ -15,7 +15,6 @@
       'Si cada lugar tiene un número distinto de opciones (letras y números), multiplica: 26³ · 10³.',
       'No hace falta llegar al número final: lo importante es plantear la cuenta.',
     ],
-    instruccionCorta: 'Orden sí, repetición sí: nʳ.',
     problemas: [
       {
         id: 'p1b', origen: 'Problema 1b', valor: 125,

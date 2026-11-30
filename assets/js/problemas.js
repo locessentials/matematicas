@@ -1,6 +1,5 @@
 // Motor de problemas: muestra uno al azar, sin repetir hasta terminar la ronda, con solución oculta.
-//   tipo 'problemas': { problemas: [...], instrucciones: [...], instruccionCorta }
-//   tipo 'mezcla':    { fuentes: ['directa', 'tecnicas', ...], cantidad: 10 }  (toma problemas de otras actividades)
+//   tipo 'problemas': { problemas: [...], instrucciones: [...] }
 // Un problema: { id, enunciado, pedido?, pista?, texto?: [líneas], variables?: [{v, s}], solucion }
 //   pedido: línea corta arriba del enunciado ("Demuestra o refuta:")
 //   pista:  texto (o lista de textos) que se muestra con el botón "Pista", sin enseñar la solución
@@ -18,20 +17,15 @@
   const { el, barajar, formula } = ESTUDIO;
 
   function motorProblemas(cont, act) {
-    const esMezcla = act.tipo === 'mezcla';
-    const fuentes = esMezcla ? act.fuentes.map(ESTUDIO.buscar).filter(Boolean) : [act];
-
-    // Referencias "actividad|problema" para poder guardarlas
-    const todos = fuentes.flatMap((a) => a.problemas.map((p) => `${a.id}|${p.id}`));
-    const resolver = (ref) => {
-      const [aid, pid] = ref.split('|');
-      const a = ESTUDIO.buscar(aid);
-      const i = a ? a.problemas.findIndex((p) => p.id === pid) : -1;
-      return i < 0 ? null : { a, p: a.problemas[i], num: i + 1 };
+    // Se guardan los id de los problemas, en el orden de la ronda
+    const todos = act.problemas.map((p) => p.id);
+    const resolver = (id) => {
+      const i = act.problemas.findIndex((p) => p.id === id);
+      return i < 0 ? null : { a: act, p: act.problemas[i], num: i + 1 };
     };
 
     function nuevaRonda() {
-      const orden = barajar(todos).slice(0, esMezcla ? Math.min(act.cantidad || 10, todos.length) : todos.length);
+      const orden = barajar(todos);
       estado = { orden, pos: 0 };
       guardar();
     }
@@ -39,9 +33,9 @@
     let estado = ESTUDIO.leer(`${act.id}:ronda`, null);
     // Si los datos cambiaron (problemas nuevos o borrados), empezamos otra ronda
     if (!estado || !Array.isArray(estado.orden) || !estado.orden.every(resolver) ||
-        (!esMezcla && estado.orden.length !== todos.length)) nuevaRonda();
+        estado.orden.length !== todos.length) nuevaRonda();
 
-    if (!esMezcla && act.instrucciones) {
+    if (act.instrucciones) {
       cont.append(el('details', { class: 'instrucciones', open: true },
         el('summary', {}, 'Instrucciones'),
         // Si las instrucciones empiezan con "1.", "2."… se muestran como lista numerada
@@ -67,7 +61,6 @@
       let mostrados = -1; // -1: todavía no se abre la solución paso a paso
 
       const cuerpo = [];
-      if (esMezcla) cuerpo.push(el('p', { class: 'instruccion-corta' }, a.instruccionCorta || ''));
       if (p.texto) {
         cuerpo.push(el('div', { class: 'narrativa' }, ...p.texto.map((l) =>
           el('p', { class: /^por lo tanto/i.test(l) ? 'conclusion' : '' }, l))));
@@ -150,9 +143,7 @@
       ESTUDIO.teclado = null;
       zona.replaceChildren(el('div', { class: 'resumen' },
         el('h3', {}, '¡Terminaste la ronda!'),
-        el('p', {}, esMezcla
-          ? `Resolviste ${estado.orden.length} problemas mezclados.`
-          : `Viste los ${estado.orden.length} problemas sin repetir.`),
+        el('p', {}, `Viste los ${estado.orden.length} problemas sin repetir.`),
         el('div', { class: 'acciones' },
           el('button', { class: 'btn primario', onclick: () => { nuevaRonda(); mostrar(); } }, 'Nueva ronda'))));
     }
@@ -239,5 +230,4 @@
   }
 
   ESTUDIO.motor('problemas', motorProblemas);
-  ESTUDIO.motor('mezcla', motorProblemas);
 })();

@@ -11,7 +11,6 @@ ESTUDIO.actividad({
     '2. Escribe la fórmula: (premisa ∧ premisa ∧ …) → conclusión. Lo que va después de "por lo tanto" es la conclusión.',
     '3. Demuestra la fórmula con la técnica que prefieras, o refútala con un contraejemplo si el argumento no es válido.',
   ],
-  instruccionCorta: 'Asigna variables, escribe la fórmula y demuéstrala (o refútala).',
   problemas: [
     {
       id: 'n1',

@@ -17,7 +17,6 @@
       'Pista para saber si importa el orden: si intercambias a dos, ¿cambia el resultado?',
       'No hace falta llegar al número final: lo importante es plantear la cuenta.',
     ],
-    instruccionCorta: 'Orden sí, repetición no: n! o P(n, r).',
     problemas: [
       {
         id: 'p1a', origen: 'Problema 1a', valor: 60,

@@ -10,7 +10,6 @@ ESTUDIO.actividad({
     'No demuestres ni refutes con tablas de verdad.',
     'Contradicción: agrega a las premisas la negación del consecuente y llega a F. Subdemostración: si la conclusión es a → b, agrega a como premisa y llega a b.',
   ],
-  instruccionCorta: 'Demuestra o refuta con cualquier técnica excepto la directa (sin tablas de verdad).',
   problemas: [
     {
       id: 't5-1', enunciado: 'p → (q → p)',

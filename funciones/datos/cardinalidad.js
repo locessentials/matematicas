@@ -13,7 +13,6 @@ ESTUDIO.actividad({
     'Incontable: muestra que contiene un incontable (por ejemplo un intervalo de reales), o usa el argumento de la diagonal.',
     'Para |A| = |B| basta una inyección en cada sentido (Schröder–Bernstein); no hace falta encontrar la biyección.',
   ],
-  instruccionCorta: 'Decide si es contable y justifica.',
   problemas: [
     // ---------- Ejemplos de las diapositivas ----------
     { id: 'k1', origen: 'Diapositivas, Ej. 1', pedido: 'Demuestra que es contable:', enunciado: 'los enteros positivos impares',

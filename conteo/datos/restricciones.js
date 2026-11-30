@@ -16,7 +16,6 @@
       'Un lugar fijo vale 1: «empieza por P» deja solo las demás letras para ordenar.',
       'No hace falta llegar al número final: lo importante es plantear la cuenta.',
     ],
-    instruccionCorta: 'Acomoda primero lo restringido y luego lo demás.',
     problemas: [
       {
         id: 'p7b', origen: 'Problema 7b', valor: 12,

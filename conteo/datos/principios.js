@@ -17,7 +17,6 @@
       '«Al menos»: cuenta el total y resta los casos que no cumplen.',
       'No hace falta llegar al número final: lo importante es plantear la cuenta.',
     ],
-    instruccionCorta: 'Parte el problema en pasos (×) o en casos (+).',
     problemas: [
       {
         id: 'p2', origen: 'Problema 2', valor: 60,

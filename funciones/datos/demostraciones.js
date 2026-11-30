@@ -14,7 +14,6 @@ ESTUDIO.actividad({
     'Igualdad de conjuntos (f(S ∪ T) = …): toma un elemento y cualquiera y traduce con las definiciones, como en la unidad de conjuntos.',
     'Para un "si y solo si": demuestra las dos direcciones por separado.',
   ],
-  instruccionCorta: 'Demuestra (o da un contraejemplo).',
   problemas: [
     {
       id: 'd1', origen: 'Tarea #14', pedido: PEDIDO_DEM, enunciado: 'Si f : ℝ → ℝ es estrictamente creciente, entonces f es inyectiva',

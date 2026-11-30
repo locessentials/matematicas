@@ -14,7 +14,6 @@ ESTUDIO.actividad({
     'En {1, {1}} hay dos elementos: el número 1 y el conjunto {1}.',
     'El orden y los repetidos no importan en un conjunto; en una pareja ordenada sí importa el orden.',
   ],
-  instruccionCorta: '¿Verdadero o falso? Explica por qué.',
   problemas: [
     { id: 'n1', origen: 'Tarea 1 #1', pedido: PEDIDO_VF, enunciado: '{a, b} = {b, a}',
       solucion: { respuesta: true, evaluacion: ['Tienen exactamente los mismos elementos, a y b.', 'En un conjunto no importa el orden.'] } },

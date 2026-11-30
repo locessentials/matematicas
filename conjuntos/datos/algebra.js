@@ -20,7 +20,6 @@ ESTUDIO.actividad({
     'Después usa distributividad, conmutatividad y asociatividad para juntar una letra con su complemento (da Ø o U), y termina con identidad, dominación o absorción.',
     'Si no llegas al otro lado, haz el diagrama de Venn de los dos: si no coinciden, refuta con un contraejemplo.',
   ],
-  instruccionCorta: 'Demuestra o refuta con álgebra de conjuntos, nombrando la ley de cada renglón.',
   problemas: [
     {
       id: 'a1', origen: 'Tarea 5 #3', pedido: PEDIDO_ALG, enunciado: '(A ∪ B) ∩ (A ∪ Bᶜ) = A',

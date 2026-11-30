@@ -11,7 +11,6 @@ ESTUDIO.actividad({
     'Entre dos saltos la función es constante: evalúa en un punto del tramo.',
     'En cada salto evalúa justo en el punto: ahí va el punto cerrado. Piso: cerrado a la izquierda del escalón. Techo: cerrado a la derecha.',
   ],
-  instruccionCorta: 'Dibuja la gráfica.',
   problemas: [
     {
       id: 'g1', origen: 'Diapositivas, Fig. 10 a', pedido: 'Dibuja la gráfica de ℝ en ℝ:', enunciado: 'f(x) = ⌊x⌋',

@@ -15,7 +15,6 @@ ESTUDIO.actividad({
     'O escribe x = n + ε con n = ⌊x⌋ y 0 ≤ ε < 1, y separa en casos según ε.',
     'Si sospechas que es falsa, prueba con x = ½, x = 1.5 o números parecidos.',
   ],
-  instruccionCorta: 'Demuestra o refuta con piso y techo.',
   problemas: [
     {
       id: 'q1', origen: 'Diapositivas, propiedad 4a', pedido: PEDIDO_PT, enunciado: '⌊x + n⌋ = ⌊x⌋ + n',

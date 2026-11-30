@@ -20,7 +20,7 @@ assets/
   css/extras.css        styles for hints, proof connectors, section titles, true/false and Venn diagrams
   js/estudio.js         core: tabs, storage, helpers
   js/tarjetas.js        flashcard engine (both directions, category filter, review pile)
-  js/problemas.js       problem engine (random order, no repeats, hint, step-by-step reveal, hidden solution) + "mezcla"
+  js/problemas.js       problem engine (random order, no repeats, hint, step-by-step reveal, hidden solution)
   js/conjuntos-expr.js  set-expression parser and evaluator (shared by venn.js and the checker)
   js/venn.js            Venn diagram engine (shade, identify, does the law hold?)
   js/relaciones.js      finite relations: operations, properties, types, classes (shared by matriz.js and the checker)
@@ -60,7 +60,7 @@ ESTUDIO.actividad({
 // Problems (one at a time, random, with a hidden solution)
 ESTUDIO.actividad({
   id: 'tarea6', titulo: 'Tarea 6', corto: 'Tarea 6', tipo: 'problemas',
-  instrucciones: ['...'], instruccionCorta: 'Shown in the mix',
+  instrucciones: ['...'],
   problemas: [
     { id: 't6-1', origen: 'Tarea 6 #1', pedido: 'Demuestra:', enunciado: 'A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)',
       pista: 'Shown only when the hint button is pressed',
@@ -70,9 +70,6 @@ ESTUDIO.actividad({
       ], nota: '…' } },
   ],
 });
-
-// Mixed practice drawn from other activities
-ESTUDIO.actividad({ id: 'mezcla', titulo: 'Mezcla', corto: 'Mezcla', tipo: 'mezcla', fuentes: ['tarea6'], cantidad: 10 });
 ```
 
 4. In `unidades.js`, set `lista: true` for the unit.

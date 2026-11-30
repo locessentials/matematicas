@@ -19,7 +19,6 @@ ESTUDIO.actividad({
     'El complemento siempre es respecto de U: Aᶜ = U \\ A.',
     'En A × B el primer elemento de cada pareja sale de A y el segundo de B; hay |A| · |B| parejas.',
   ],
-  instruccionCorta: 'Calcula con los conjuntos dados.',
   problemas: [
     {
       id: 'c1', origen: 'Tarea 5 #4', pedido: 'Verifica con los conjuntos dados que se cumple:',

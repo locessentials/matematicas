@@ -16,7 +16,6 @@
       'Al revés (te dan el total y piden n): n(n − 1) = 2 · total; busca dos números seguidos que multiplicados den eso.',
       'No hace falta llegar al número final: lo importante es plantear la cuenta.',
     ],
-    instruccionCorta: 'Orden no, repetición no: C(n, r).',
     problemas: [
       {
         id: 'p1c', origen: 'Problema 1c', valor: 10,
