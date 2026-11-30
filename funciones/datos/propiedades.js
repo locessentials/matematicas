@@ -253,7 +253,7 @@ ESTUDIO.actividad({
         return casi(f(g(x)), x * x + 4 * x + 5) && casi(g(f(x)), x * x + 3) && casi(f(x) + g(x), x * x + x + 3) && casi(f(x) * g(x), x ** 3 + 2 * x * x + x + 2);
       } },
       solucion: { tecnica: 'Sustituir', pasos: [
-        { f: '(f ∘ g)(x) = f(x + 2) = (x + 2)² + 1 = x² + 4x + 5', j: 'primero g, luego f' },
+        { f: '(f ∘ g)(x) = f(x + 2) = (x + 2)² + 1 = (x + 2)(x + 2) + 1 = x² + 4x + 5', j: 'primero g, luego f' },
         { f: '(g ∘ f)(x) = g(x² + 1) = x² + 3', j: 'primero f, luego g' },
         { f: '(f + g)(x) = x² + 1 + x + 2 = x² + x + 3', j: '' },
         { f: '(f · g)(x) = (x² + 1)(x + 2) = x³ + 2x² + x + 2', j: '' },

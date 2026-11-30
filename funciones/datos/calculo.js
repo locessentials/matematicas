@@ -17,7 +17,7 @@ ESTUDIO.actividad({
   problemas: [
     {
       id: 'c1', origen: 'Tarea #5 a–f', pedido: 'Calcula:', numerico: true,
-      enunciado: 'a) ⌈3/4⌉   b) ⌊7/8⌋   c) ⌈−3/4⌉\nd) ⌊−7/8⌋   e) ⌈3⌉   f) ⌊−1⌋',
+      enunciado: 'a) ⌈3/4⌉\nb) ⌊7/8⌋\nc) ⌈−3/4⌉\nd) ⌊−7/8⌋\ne) ⌈3⌉\nf) ⌊−1⌋',
       solucion: { tecnica: 'Redondear', pasos: [
         { f: 'a)', tipo: 'titulo' },
         { f: '⌈3/4⌉ = ⌈0.75⌉ = 1', j: 'el entero más chico ≥ 0.75' },
@@ -53,11 +53,11 @@ ESTUDIO.actividad({
     },
     {
       id: 'c4', origen: 'Diapositivas, Ej. 28', pedido: 'Calcula:', numerico: true,
-      enunciado: '⌊1/2⌋   ⌈1/2⌉   ⌊−1/2⌋   ⌈−1/2⌉\n⌊3.1⌋   ⌈3.1⌉   ⌊7⌋   ⌈7⌉',
+      enunciado: '⌊1/2⌋, ⌈1/2⌉, ⌊−1/2⌋, ⌈−1/2⌉, ⌊3.1⌋, ⌈3.1⌉, ⌊7⌋, ⌈7⌉',
       solucion: { tecnica: 'Redondear', pasos: [
         { f: '⌊1/2⌋ = 0', j: '' },
         { f: '⌈1/2⌉ = 1', j: '' },
-        { f: '⌊−1/2⌋ = −1', j: 'la diapositiva dice 1; es −1' },
+        { f: '⌊−1/2⌋ = −1', j: '' },
         { f: '⌈−1/2⌉ = 0', j: '' },
         { f: '⌊3.1⌋ = 3', j: '' },
         { f: '⌈3.1⌉ = 4', j: '' },
@@ -118,11 +118,11 @@ ESTUDIO.actividad({
       pista: 'Un byte son 8 bits, y el último byte puede quedar a medias.',
       solucion: { tecnica: 'Techo', pasos: [
         { f: '⌈100/8⌉ = ⌈12.5⌉ = 13', j: 'con 12 bytes no alcanza; el byte 13 queda a medias' },
-      ], cierre: 'Se necesitan 13 bytes. (La diapositiva dice "13 bits".)' },
+      ], cierre: 'Se necesitan 13 bytes.' },
     },
     {
       id: 'c10', origen: 'Tarea #31', pedido: '¿Cuántos bytes se necesitan para codificar n bits, si n es', numerico: true,
-      enunciado: 'a) 7   b) 17   c) 1001   d) 28 800',
+      enunciado: 'a) 7\nb) 17\nc) 1001\nd) 28 800',
       solucion: { tecnica: 'Techo de n/8', pasos: [
         { f: 'a)', tipo: 'titulo' }, { f: '⌈7/8⌉ = 1', j: '' },
         { f: 'b)', tipo: 'titulo' }, { f: '⌈17/8⌉ = ⌈2.125⌉ = 3', j: '' },
@@ -132,7 +132,7 @@ ESTUDIO.actividad({
     },
     {
       id: 'c11', origen: 'Tarea #32', pedido: 'Ethernet transmite en bloques de 1500 bytes (1 kB = 1000 bytes, 1 MB = 1 000 000 bytes). ¿Cuántos bloques hacen falta para',
-      numerico: true, enunciado: 'a) 150 kB   b) 384 kB   c) 1.544 MB   d) 45.3 MB',
+      numerico: true, enunciado: 'a) 150 kB, b) 384 kB, c) 1.544 MB, d) 45.3 MB',
       solucion: { tecnica: 'Techo de bytes/1500', pasos: [
         { f: 'a)', tipo: 'titulo' }, { f: '⌈150000/1500⌉ = 100', j: 'exacto' },
         { f: 'b)', tipo: 'titulo' }, { f: '⌈384000/1500⌉ = 256', j: 'exacto' },
@@ -153,7 +153,7 @@ ESTUDIO.actividad({
     },
     {
       id: 'c13', origen: 'Diapositivas, Ej. 33', pedido: 'Calcula:', numerico: true, f: (n) => { let r = 1; for (let k = 2; k <= n; k++) r *= k; return r; },
-      enunciado: '1!   2!   6!   0!',
+      enunciado: '1!, 2!, 6!, 0!',
       solucion: { tecnica: 'Definición de factorial', pasos: [
         { f: 'f(1) = 1', j: '1! = 1' },
         { f: 'f(2) = 1 · 2 = 2', j: '2!' },
