@@ -4,5 +4,5 @@ window.UNIDADES = [
   { id: 'conjuntos', nombre: 'Conjuntos', resumen: 'Leyes, diagramas de Venn, cálculo, álgebra de conjuntos y demostraciones con elementos.', lista: true },
   { id: 'relaciones', nombre: 'Relaciones', resumen: 'Matriz y dígrafo, composición, propiedades, orden, equivalencia y clases.', lista: true },
   { id: 'funciones', nombre: 'Funciones', resumen: 'Inyectiva, sobre y biyectiva, composición e inversa, piso y techo, gráficas y cardinalidad.', lista: true },
-  { id: 'conteo', nombre: 'Conteo', resumen: 'Próximamente.', lista: false },
+  { id: 'conteo', nombre: 'Conteo', resumen: 'Principios, permutaciones, combinaciones, restricciones, objetos idénticos y palabras clave.', lista: true },
 ];

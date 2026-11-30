@@ -36,6 +36,7 @@ logica/
 conjuntos/              same structure as logica/
 relaciones/             same structure
 funciones/              same structure
+conteo/                 same structure (flashcards + problem tabs only)
 tools/verificar.mjs     checks the content of a unit (truth tables / Venn regions / samples)
 ```
 
@@ -155,6 +156,7 @@ node tools/verificar.mjs logica
 node tools/verificar.mjs conjuntos
 node tools/verificar.mjs relaciones
 node tools/verificar.mjs funciones
+node tools/verificar.mjs conteo
 ```
 
 For **logica** it uses truth tables to check four things:
@@ -184,6 +186,10 @@ For **funciones** it checks:
 - `prueba: { vars: { x: 'real', n: 'entero' }, f: ({ x, n }) => … }` on a card or problem: evaluated on many values (reals k/24 from −5 to 5 plus some irrationals, integers −6 to 6; also `positivo`, `natural`, `bit`). A proof must hold everywhere; a `contraejemplo` (values like `'1/2'`) must make it false; `respuesta: false` must fail somewhere
 - `numerico: true`: every solution row is evaluated as a number (`⌊ ⌋ ⌈ ⌉ + − · / ² √` and `f(…)` with the problem's `f`). The parts joined by ` = ` must agree, and a row with `op: '='` must start where the previous one ended. Text rows need `libre: true`
 - `muestra: { dominio, f, inyectiva?, sobre?: { en } | false, falta? }`: one-to-one and onto checked on a finite sample. A "no" for one-to-one must show a collision; a "no" for onto needs a value in `falta` that nobody reaches in the sample
+
+For **conteo** it checks:
+- every solution row made only of numbers (`n!`, `C(n, r)`, `P(n, r)`, powers like `3⁶`, `+ − · /`) is computed exactly, and all its parts joined by ` = ` must agree. Rows with words ("n = 5 chicos") are skipped
+- the last numeric row of each problem equals its `valor` (the answer, which the page does not show)
 
 Flashcard lines with a label (`∧ respecto a ∨: …`) or a chain (`a ≡ b ≡ c`, `A = B = C`) are checked piece by piece.
 

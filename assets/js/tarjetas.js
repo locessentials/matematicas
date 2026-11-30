@@ -59,7 +59,7 @@ ESTUDIO.motor('tarjetas', function (cont, act) {
     if (!cola.length) return resumen();
     const { t, dir } = cola[0];
     const pregunta = dir === 'nombre'
-      ? [el('div', { class: 'indicacion' }, 'Escribe la fórmula y explica cómo funciona'), el('div', { class: 'nombre-grande' }, t.nombre)]
+      ? [el('div', { class: 'indicacion' }, 'Escribe la fórmula y/o explica cómo funciona'), el('div', { class: 'nombre-grande' }, t.nombre)]
       : [el('div', { class: 'indicacion' }, '¿Qué ley, regla o técnica es?'), formula(t.formula, 'formula grande')];
     const respuesta = dir === 'nombre'
       ? [formula(t.formula, 'formula grande')]

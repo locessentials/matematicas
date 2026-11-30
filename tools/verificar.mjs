@@ -27,6 +27,10 @@
 //    tiene que hacerla falsa.
 //  - Problemas con "numerico": cada renglón se evalúa como número (piso, techo, + − · /, potencias, f(…)).
 //  - Problemas con "muestra": inyectiva / sobre se revisan con una muestra finita del dominio.
+// Conteo:
+//  - Cada renglón que solo tiene números (n!, C(n, r), P(n, r), potencias, + − · /) se calcula, y todas sus partes
+//    separadas por " = " deben valer lo mismo. Los renglones con texto ("n = 5 chicos") se saltan.
+//  - El último renglón numérico de cada problema debe valer "valor" (la respuesta, que la página no muestra).
 // Las tarjetas que tienen una etiqueta ("∧ respecto a ∨: …") o una cadena (a ≡ b ≡ c) se revisan por partes.
 // Algunas afirmaciones (las que dicen "existe" o "≠", o A × B = Ø ⟺ …) no se pueden revisar así;
 // se cuentan como "no verificables" y hay que revisarlas a mano. No revisa que el NOMBRE de la ley sea el correcto.
@@ -43,7 +47,8 @@ const actividades = [];
 const ctx = { ESTUDIO: { actividad: (a) => actividades.push(a), unidad: () => {} } };
 vm.createContext(ctx);
 for (const lib of ['conjuntos-expr.js', 'relaciones.js', 'funciones.js']) {
-  vm.runInContext(fs.readFileSync(path.join(raiz, 'assets/js', lib), 'utf8'), ctx, { filename: lib });
+  const ruta = path.join(raiz, 'assets/js', lib);
+  if (fs.existsSync(ruta)) vm.runInContext(fs.readFileSync(ruta, 'utf8'), ctx, { filename: lib });
 }
 for (const f of fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort()) {
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
@@ -56,6 +61,7 @@ const error = (donde, msg) => { errores++; console.log(`✗ ${donde}: ${msg}`); 
 if (unidad === 'conjuntos') verificarConjuntos(ctx.CONJUNTOS);
 else if (unidad === 'relaciones') verificarRelaciones(ctx.RELACIONES);
 else if (unidad === 'funciones') verificarFunciones(ctx.FUNCIONES);
+else if (unidad === 'conteo') verificarConteo();
 else verificarLogica();
 
 // Una línea de tarjeta sin su etiqueta ("∧ respecto a ∨: p ∧ …" → "p ∧ …") y partida en una cadena (a ≡ b ≡ c → a ≡ b, b ≡ c)
@@ -688,6 +694,100 @@ function verificarFunciones(F) {
           else omitidos.push(`${donde} (revisar a mano)`);
         } catch (e) { error(donde, e.message); }
       }
+    }
+  }
+}
+// =====================================================================
+// Conteo
+// =====================================================================
+function verificarConteo() {
+  const SUPER = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  // Solo dígitos, operadores, factorial, potencias, C( , ) y P( , ): todo lo demás es un renglón de texto
+  const esNumerico = (s) => /^[\d\s+\-−·×*/()!^,=CP⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(s) && /\d/.test(s);
+  const fact = (n) => {
+    if (!Number.isInteger(n) || n < 0) throw new Error(`factorial de ${n}`);
+    let r = 1n;
+    for (let k = 2n; k <= BigInt(n); k++) r *= k;
+    return r;
+  };
+
+  // Con BigInt para que 49! o 22! no pierdan precisión; la división debe ser exacta
+  function numero(texto) {
+    const s = texto.replace(/−/g, '-').replace(/\s+/g, '');
+    let i = 0;
+    const falla = (m) => { throw new Error(`${m} en "${texto}"`); };
+    const ver = () => s[i];
+    function suma() {
+      let a = producto();
+      while (ver() === '+' || ver() === '-') { const op = s[i++]; const b = producto(); a = op === '+' ? a + b : a - b; }
+      return a;
+    }
+    function producto() {
+      let a = potencia();
+      while ('·×*/'.includes(ver() || '#')) {
+        const op = s[i++]; const b = potencia();
+        if (op === '/') { if (b === 0n || a % b !== 0n) falla(`división no exacta ${a} / ${b}`); a = a / b; }
+        else a = a * b;
+      }
+      return a;
+    }
+    function potencia() {
+      let a = postfijo();
+      if (SUPER.includes(ver() || '#')) {
+        let e = '';
+        while (SUPER.includes(ver() || '#')) e += SUPER.indexOf(s[i++]);
+        return a ** BigInt(e);
+      }
+      if (ver() === '^') { i++; return a ** postfijo(); }
+      return a;
+    }
+    function postfijo() {
+      let a = primario();
+      while (ver() === '!') { i++; a = fact(Number(a)); }
+      return a;
+    }
+    function cerrar(c) { if (s[i++] !== c) falla(`falta "${c}"`); }
+    function primario() {
+      const c = ver();
+      if (c === '(') { i++; const v = suma(); cerrar(')'); return v; }
+      if ((c === 'C' || c === 'P') && s[i + 1] === '(') {
+        i += 2; const n = suma(); cerrar(','); const r = suma(); cerrar(')');
+        if (r < 0n || r > n) falla(`${c}(${n}, ${r}) no tiene sentido`);
+        const p = fact(Number(n)) / fact(Number(n - r));
+        return c === 'P' ? p : p / fact(Number(r));
+      }
+      const m = s.slice(i).match(/^\d+/);
+      if (m) { i += m[0].length; return BigInt(m[0]); }
+      falla(`no se entiende "${s.slice(i)}"`);
+    }
+    const v = suma();
+    if (i !== s.length) falla(`sobra "${s.slice(i)}"`);
+    return v;
+  }
+
+  const ids = new Set();
+  for (const act of actividades) {
+    if (act.tipo !== 'problemas') continue;
+    for (const p of act.problemas) {
+      const donde = `${act.id}/${p.id}`;
+      if (ids.has(p.id)) error(donde, 'id repetido');
+      ids.add(p.id);
+      try {
+        let ultimo = null;
+        for (const [k, x] of (p.solucion.pasos || []).entries()) {
+          if (x.tipo === 'titulo' || !esNumerico(x.f)) continue;
+          const partes = x.f.split(' = ');
+          const vals = partes.map(numero);
+          vals.slice(1).forEach((v, j) => {
+            if (v !== vals[0]) error(`${donde} renglón ${k + 1}`, `"${partes[j + 1]}" vale ${v}, no ${vals[0]}`);
+          });
+          ultimo = vals[vals.length - 1];
+        }
+        if (ultimo === null) error(donde, 'no tiene ningún renglón con la cuenta');
+        else if (p.valor == null) error(donde, `falta "valor" (el último renglón vale ${ultimo})`);
+        else if (ultimo !== BigInt(p.valor)) error(donde, `el último renglón vale ${ultimo}, pero "valor" dice ${p.valor}`);
+        revisados++;
+      } catch (e) { error(donde, e.message); }
     }
   }
 }
